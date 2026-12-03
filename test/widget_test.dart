@@ -5,7 +5,7 @@ import 'package:utsebod/main.dart';
 import 'package:utsebod/models/ecommerce_models.dart';
 
 void main() {
-  testWidgets('login and legacy transfer entry remain available', (
+  testWidgets('login opens the unified RuangMart storefront directly', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
@@ -13,6 +13,37 @@ void main() {
     expect(find.text('Login'), findsOneWidget);
     expect(find.text('Daftar Akun Baru'), findsOneWidget);
     expect(find.text('Aplikasi Transfer Data'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).at(0), 'admin');
+    await tester.enterText(find.byType(TextField).at(1), 'Admin123');
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('ruangmart'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('Buka RuangMart'), findsNothing);
+    expect(find.text('Pilih salah satu untuk mulai mencoba.'), findsNothing);
+    expect(find.text('Pergi ke Halaman Kedua'), findsNothing);
+    expect(find.text('Lihat Flash Sale'), findsNothing);
+
+    await tester.tap(find.byTooltip('Akun'));
+    await tester.pumpAndSettle();
+    expect(find.text('Keluar'), findsOneWidget);
+    await tester.tap(find.text('Keluar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Login'), findsOneWidget);
+  });
+
+  testWidgets('transfer data feature remains accessible from login', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.tap(find.text('Aplikasi Transfer Data'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Masukkan Data'), findsOneWidget);
+    expect(find.byKey(const Key('transfer-data-input')), findsOneWidget);
   });
 
   group('StoreState cart calculations', () {
