@@ -177,9 +177,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
     final navigator = Navigator.of(context);
     navigator.pushReplacement(
-      context,
       MaterialPageRoute(
-        builder: (routeContext) => StorefrontScreen(
+        builder: (_) => StorefrontScreen(
           username: username,
           onLogout: () => navigator.pushAndRemoveUntil(
             MaterialPageRoute(builder: (_) => const LoginScreen()),
