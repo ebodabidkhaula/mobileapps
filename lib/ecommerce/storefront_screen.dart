@@ -23,7 +23,7 @@ class StoreState extends ChangeNotifier {
   int get shipping => _cart.isEmpty ? 0 : 15000;
   int get discount => voucher?.productDiscount(subtotal) ?? 0;
   int get shippingDiscount => voucher?.shippingDiscount(shipping) ?? 0;
-  int get total => math.max(0, subtotal - discount + shipping - shippingDiscount);
+  int get total => math.max(0, subtotal - discount + shipping - shippingDiscount).toInt();
   int quantity(Product product) => _cart[product.id]?.quantity ?? 0;
   bool saved(Product product) => _saved.contains(product.id);
 
