@@ -173,7 +173,7 @@ class _StorefrontScreenState extends State<StorefrontScreen> with TickerProvider
           left: x - 25 * s,
           top: y - 25 * s,
           child: IgnorePointer(child: Opacity(
-            opacity: (1 - .25 * t).clamp(0.0, 1.0),
+            opacity: (1 - .25 * t).clamp(0.0, 1.0).toDouble(),
             child: Transform.scale(scale: s, child: Material(
               elevation: 10, borderRadius: BorderRadius.circular(12), clipBehavior: Clip.antiAlias,
               child: SizedBox(width: 50, height: 50, child: _Image(url: product.imageUrl)),
