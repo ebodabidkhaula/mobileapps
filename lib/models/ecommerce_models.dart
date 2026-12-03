@@ -79,9 +79,9 @@ class Voucher {
         final calculated = (subtotal * percentage / 100).floor();
         return maximumDiscount == null
             ? calculated
-            : calculated.clamp(0, maximumDiscount!);
+            : calculated.clamp(0, maximumDiscount!).toInt();
       case VoucherType.fixed:
-        return amount.clamp(0, subtotal);
+        return amount.clamp(0, subtotal).toInt();
       case VoucherType.shipping:
         return 0;
     }
@@ -89,7 +89,7 @@ class Voucher {
 
   int shippingDiscount(int shippingFee) {
     if (type != VoucherType.shipping) return 0;
-    return amount.clamp(0, shippingFee);
+    return amount.clamp(0, shippingFee).toInt();
   }
 }
 
