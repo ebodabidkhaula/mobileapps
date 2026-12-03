@@ -58,7 +58,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Aplikasi Transfer Data',
+      title: 'RuangMart',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -247,7 +247,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 Text(
                   'Silakan login untuk melanjutkan '
-                  'ke aplikasi transfer data.',
+                  'ke RuangMart untuk mulai berbelanja.',
                   style: Theme.of(context).textTheme.bodyLarge
                       ?.copyWith(color: appMuted),
                 ),
