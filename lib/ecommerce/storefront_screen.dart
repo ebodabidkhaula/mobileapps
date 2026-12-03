@@ -282,19 +282,24 @@ class _StorefrontScreenState extends State<StorefrontScreen>
           action: SnackBarAction(
             label: 'LIHAT KERANJANG',
             textColor: const Color(0xFFFFB985),
-            onPressed: () => setState(() => tab = 2),
+            onPressed: () {
+              final storeRoute = ModalRoute.of(context);
+              Navigator.of(context).popUntil((route) => route == storeRoute);
+              if (mounted) setState(() => tab = 2);
+            },
           ),
         ),
       );
   }
 
-  void openDetail(Product product) {
+  void openDetail(Product product, {String source = 'catalog'}) {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => ProductDetailPage(
           product: product,
           store: store,
+          heroTag: source + '-' + product.id,
           add: (ctx) => addAnimated(product, ctx),
         ),
       ),
@@ -534,10 +539,11 @@ class _StorefrontScreenState extends State<StorefrontScreen>
                     final product = filtered[i];
                     return ProductCard(
                       product: product,
+                      heroTag: 'catalog-' + product.id,
                       wishlisted: store.saved(product),
                       onWishlist: () => store.toggleSaved(product),
                       onAdd: (ctx) => addAnimated(product, ctx),
-                      onTap: () => openDetail(product),
+                      onTap: () => openDetail(product, source: 'catalog'),
                     );
                   }, childCount: filtered.length),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -669,10 +675,11 @@ class _StorefrontScreenState extends State<StorefrontScreen>
         final product = products[i];
         return ProductCard(
           product: product,
+          heroTag: 'wishlist-' + product.id,
           wishlisted: true,
           onWishlist: () => store.toggleSaved(product),
           onAdd: (ctx) => addAnimated(product, ctx),
-          onTap: () => openDetail(product),
+          onTap: () => openDetail(product, source: 'wishlist'),
         );
       },
     );
@@ -710,7 +717,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
             increase: () => store.change(item.product, 1),
             decrease: () => store.change(item.product, -1),
             remove: () => store.remove(item.product),
-            open: () => openDetail(item.product),
+            open: () => openDetail(item.product, source: 'cart'),
           ),
         ),
         _InfoPanel(
@@ -777,12 +784,14 @@ class ProductCard extends StatelessWidget {
   const ProductCard({
     super.key,
     required this.product,
+    required this.heroTag,
     required this.wishlisted,
     required this.onWishlist,
     required this.onAdd,
     required this.onTap,
   });
   final Product product;
+  final String heroTag;
   final bool wishlisted;
   final VoidCallback onWishlist;
   final ValueChanged<BuildContext> onAdd;
@@ -804,7 +813,7 @@ class ProductCard extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 Hero(
-                  tag: 'product-' + product.id,
+                  tag: heroTag,
                   child: _Image(url: product.imageUrl),
                 ),
                 if (product.isOnSale)
@@ -958,10 +967,12 @@ class ProductDetailPage extends StatelessWidget {
     super.key,
     required this.product,
     required this.store,
+    required this.heroTag,
     required this.add,
   });
   final Product product;
   final StoreState store;
+  final String heroTag;
   final ValueChanged<BuildContext> add;
 
   @override
