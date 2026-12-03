@@ -26,7 +26,8 @@ const demoProducts = <Product>[
   Product(
     id: 'sneaker-03',
     name: 'Everyday Runner Sneakers',
-    imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85',
+    imageUrl:
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85',
     category: 'Fashion',
     description: 'Sneakers ringan untuk kegiatan sehari-hari dengan sol empuk dan desain sporty yang mudah dipadukan.',
     price: 629000,
@@ -37,7 +38,8 @@ const demoProducts = <Product>[
   Product(
     id: 'bag-04',
     name: 'Urban Daily Backpack',
-    imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&q=85',
+    imageUrl:
+        'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&q=85',
     category: 'Aksesori',
     description: 'Tas harian dengan kompartemen terorganisasi, ruang laptop, dan material yang cocok untuk kampus maupun perjalanan.',
     price: 389000,

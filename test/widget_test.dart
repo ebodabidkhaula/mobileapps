@@ -5,7 +5,9 @@ import 'package:utsebod/main.dart';
 import 'package:utsebod/models/ecommerce_models.dart';
 
 void main() {
-  testWidgets('login and legacy transfer entry remain available', (tester) async {
+  testWidgets('login and legacy transfer entry remain available', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MyApp());
 
     expect(find.text('Login'), findsOneWidget);

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'ecommerce/storefront_screen.dart';
 
 // ===== TEMA E-COMMERCE =====
@@ -794,7 +795,9 @@ class FirstPage extends StatelessWidget {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const StorefrontScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => const StorefrontScreen(),
+                    ),
                   );
                 },
               ),
