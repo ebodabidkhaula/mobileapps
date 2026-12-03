@@ -107,7 +107,15 @@ class StoreState extends ChangeNotifier {
 }
 
 class StorefrontScreen extends StatefulWidget {
-  const StorefrontScreen({super.key});
+  const StorefrontScreen({
+    super.key,
+    this.username = 'Pengguna',
+    this.onLogout,
+  });
+
+  final String username;
+  final VoidCallback? onLogout;
+
   @override
   State<StorefrontScreen> createState() => _StorefrontScreenState();
 }
@@ -333,10 +341,12 @@ class _StorefrontScreenState extends State<StorefrontScreen>
             ),
             Text(
               tab == 0
-                  ? 'Temukan barang favoritmu'
+                  ? 'Hai, ${widget.username} · Temukan barang favoritmu'
                   : tab == 1
                   ? 'Produk tersimpan'
                   : 'Belanjaan kamu',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(color: muted, fontSize: 11),
             ),
           ],
@@ -347,7 +357,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
             icon: const Icon(Icons.favorite_border_rounded),
           ),
           Padding(
-            padding: const EdgeInsets.only(right: 14),
+            padding: const EdgeInsets.only(right: 8),
             child: Transform.scale(
               scale: bounce.value,
               child: IconButton(
@@ -360,6 +370,44 @@ class _StorefrontScreenState extends State<StorefrontScreen>
                   backgroundColor: p,
                   child: const Icon(Icons.shopping_bag_outlined),
                 ),
+              ),
+            ),
+          ),
+          PopupMenuButton<String>(
+            tooltip: 'Akun',
+            onSelected: (value) {
+              if (value == 'logout') widget.onLogout?.call();
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem<String>(
+                enabled: false,
+                child: Text(
+                  'Masuk sebagai\n${widget.username}',
+                  style: const TextStyle(
+                    color: muted,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const PopupMenuDivider(),
+              const PopupMenuItem<String>(
+                value: 'logout',
+                child: Row(
+                  children: [
+                    Icon(Icons.logout_rounded, size: 18),
+                    SizedBox(width: 9),
+                    Text('Keluar'),
+                  ],
+                ),
+              ),
+            ],
+            child: const Padding(
+              padding: EdgeInsets.only(right: 14),
+              child: CircleAvatar(
+                radius: 17,
+                backgroundColor: Color(0xFFFFE6DB),
+                child: Icon(Icons.person_rounded, color: p, size: 20),
               ),
             ),
           ),
