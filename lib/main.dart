@@ -182,9 +182,7 @@ class _LoginScreenState extends State<LoginScreen> {
         builder: (routeContext) => StorefrontScreen(
           username: username,
           onLogout: () => navigator.pushAndRemoveUntil(
-            MaterialPageRoute(
-              builder: (_) => const LoginScreen(),
-            ),
+            MaterialPageRoute(builder: (_) => const LoginScreen()),
             (route) => false,
           ),
         ),
