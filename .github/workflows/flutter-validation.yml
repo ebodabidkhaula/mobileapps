@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Apply Dart quick fixes
+        run: dart fix --apply
+
       - name: Format Dart source
         run: dart format lib test
 
