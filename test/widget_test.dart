@@ -1,11 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:utsebod/data/demo_catalog.dart';
 import 'package:utsebod/ecommerce/storefront_screen.dart';
+import 'package:utsebod/main.dart';
 import 'package:utsebod/models/ecommerce_models.dart';
 
 void main() {
+  testWidgets('login and legacy transfer entry remain available', (tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    expect(find.text('Login'), findsOneWidget);
+    expect(find.text('Daftar Akun Baru'), findsOneWidget);
+    expect(find.text('Aplikasi Transfer Data'), findsOneWidget);
+  });
+
   group('StoreState cart calculations', () {
-    test('adding items merges quantities and respects product stock', () {
+    test('adding merges quantities and respects stock', () {
       final store = StoreState();
       final product = demoProducts.first;
 
@@ -15,9 +24,15 @@ void main() {
       expect(store.count, 2);
       expect(store.items.single.quantity, 2);
 
-      final limited = Product(
-        id: 'limited', name: 'Limited', imageUrl: '', category: 'Test',
-        description: 'Test item', price: 10000, stock: 1, rating: 4.0,
+      const limited = Product(
+        id: 'limited',
+        name: 'Limited',
+        imageUrl: '',
+        category: 'Test',
+        description: 'Test item',
+        price: 10000,
+        stock: 1,
+        rating: 4,
       );
       store.add(limited);
       store.add(limited);
@@ -25,7 +40,7 @@ void main() {
       store.dispose();
     });
 
-    test('HEMAT10 and DISKON15 apply percentage caps once', () {
+    test('percentage vouchers apply their caps without compounding', () {
       final store = StoreState();
       final camera = demoProducts.firstWhere((p) => p.id == 'camera-06');
       store.add(camera);
@@ -41,11 +56,17 @@ void main() {
       store.dispose();
     });
 
-    test('BELANJA100 requires minimum purchase', () {
+    test('BELANJA100 checks its minimum purchase', () {
       final store = StoreState();
       const lowValue = Product(
-        id: 'low', name: 'Low value', imageUrl: '', category: 'Test',
-        description: 'Test', price: 50000, stock: 5, rating: 4,
+        id: 'low',
+        name: 'Low value',
+        imageUrl: '',
+        category: 'Test',
+        description: 'Test',
+        price: 50000,
+        stock: 5,
+        rating: 4,
       );
       store.add(lowValue);
       final voucher = demoVouchers.firstWhere((v) => v.code == 'BELANJA100');
@@ -59,7 +80,7 @@ void main() {
       store.dispose();
     });
 
-    test('GRATISONGKIR discounts shipping and order keeps note snapshot', () {
+    test('GRATISONGKIR and order snapshot retain shipping and note values', () {
       final store = StoreState();
       final bottle = demoProducts.firstWhere((p) => p.id == 'bottle-08');
       store.add(bottle);
@@ -81,7 +102,7 @@ void main() {
     });
   });
 
-  test('formats rupiah using integer thousands separators', () {
+  test('rupiah formatter inserts Indonesian thousands separators', () {
     expect(formatRupiah(1234000), 'Rp1.234.000');
     expect(formatRupiah(0), 'Rp0');
   });
