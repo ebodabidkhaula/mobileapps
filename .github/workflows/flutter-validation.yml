@@ -30,6 +30,9 @@ jobs:
       - name: Apply Dart quick fixes
         run: dart fix --apply
 
+      - name: Resolve dependencies after quick fixes
+        run: flutter pub get
+
       - name: Format Dart source
         run: dart format lib test
 
