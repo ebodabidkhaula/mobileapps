@@ -175,9 +175,20 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    Navigator.pushReplacement(
+    final navigator = Navigator.of(context);
+    navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => FirstPage(username: username)),
+      MaterialPageRoute(
+        builder: (routeContext) => StorefrontScreen(
+          username: username,
+          onLogout: () => navigator.pushAndRemoveUntil(
+            MaterialPageRoute(
+              builder: (_) => const LoginScreen(),
+            ),
+            (route) => false,
+          ),
+        ),
+      ),
     );
   }
 
