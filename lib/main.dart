@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'ecommerce/storefront_screen.dart';
 
 // ===== TEMA E-COMMERCE =====
 const appPrimary = Color(0xFFEE5A24);
@@ -783,6 +784,22 @@ class FirstPage extends StatelessWidget {
               ),
 
               const SizedBox(height: 32),
+
+              // TOKO E-COMMERCE UTAMA
+              _FeatureCard(
+                icon: Icons.storefront_rounded,
+                title: 'Mulai Belanja',
+                subtitle: 'Jelajahi produk, wishlist, keranjang, voucher, dan checkout.',
+                buttonText: 'Buka RuangMart',
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const StorefrontScreen()),
+                  );
+                },
+              ),
+
+              const SizedBox(height: 16),
 
               // MENU 1: KERANJANG BELANJA
               _FeatureCard(
