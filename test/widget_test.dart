@@ -5,10 +5,18 @@ import 'package:utsebod/ecommerce/storefront_screen.dart';
 import 'package:utsebod/main.dart';
 import 'package:utsebod/models/ecommerce_models.dart';
 
+void configurePhoneViewport(WidgetTester tester) {
+  tester.view.physicalSize = const Size(430, 932);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+}
+
 void main() {
   testWidgets('login opens the unified RuangMart storefront directly', (
     tester,
   ) async {
+    configurePhoneViewport(tester);
     await tester.pumpWidget(const MyApp());
 
     expect(find.text('Login'), findsOneWidget);
@@ -38,8 +46,10 @@ void main() {
   testWidgets('transfer data feature remains accessible from login', (
     tester,
   ) async {
+    configurePhoneViewport(tester);
     await tester.pumpWidget(const MyApp());
 
+    await tester.ensureVisible(find.text('Aplikasi Transfer Data'));
     await tester.tap(find.text('Aplikasi Transfer Data'));
     await tester.pumpAndSettle();
 
