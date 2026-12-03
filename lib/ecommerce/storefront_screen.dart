@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../data/demo_catalog.dart';
 import '../models/ecommerce_models.dart';
@@ -87,7 +87,7 @@ class StoreState extends ChangeNotifier {
   Order finishOrder() {
     if (_cart.isEmpty) throw StateError('Keranjang kosong');
     final order = Order(
-      id: 'RM' + DateTime.now().millisecondsSinceEpoch.toString().substring(5),
+      id: 'RM${DateTime.now().millisecondsSinceEpoch.toString().substring(5)}',
       createdAt: DateTime.now(),
       items: List.unmodifiable(_cart.values),
       subtotal: subtotal,
@@ -152,8 +152,9 @@ class _StorefrontScreenState extends State<StorefrontScreen>
       upperBound: 1.12,
     );
     timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted && remaining.inSeconds > 0)
+      if (mounted && remaining.inSeconds > 0) {
         setState(() => remaining -= const Duration(seconds: 1));
+      }
     });
   }
 
@@ -189,7 +190,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
     flyEntry = OverlayEntry(
       builder: (_) => AnimatedBuilder(
         animation: fly,
-        builder: (_, __) {
+        builder: (_, _) {
           final t = Curves.easeInOutCubic.transform(fly.value);
           final x = start.dx + (end.dx - start.dx) * t;
           final y =
@@ -266,9 +267,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      formatRupiah(product.finalPrice) +
-                          ' · Qty ' +
-                          store.quantity(product).toString(),
+                      '${formatRupiah(product.finalPrice)} · Qty ${store.quantity(product)}',
                       style: const TextStyle(
                         color: Color(0xFFFFC6A8),
                         fontSize: 11,
@@ -299,7 +298,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
         builder: (_) => ProductDetailPage(
           product: product,
           store: store,
-          heroTag: source + '-' + product.id,
+          heroTag: '$source-${product.id}',
           add: (ctx) => addAnimated(product, ctx),
         ),
       ),
@@ -315,7 +314,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: Listenable.merge([store, bounce]),
-    builder: (_, __) => Scaffold(
+    builder: (_, _) => Scaffold(
       backgroundColor: canvas,
       appBar: AppBar(
         backgroundColor: canvas,
@@ -447,7 +446,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
                 ),
                 Text(
-                  (categories.length - 1).toString() + ' kategori',
+                  '${categories.length - 1} kategori',
                   style: const TextStyle(color: muted, fontSize: 12),
                 ),
               ],
@@ -461,7 +460,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
               padding: const EdgeInsets.symmetric(horizontal: 18),
               scrollDirection: Axis.horizontal,
               itemCount: categories.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (_, i) {
                 final name = categories[i];
                 final selected = category == name;
@@ -497,7 +496,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
                   ),
                 ),
                 Text(
-                  filtered.length.toString() + ' produk',
+                  '${filtered.length} produk',
                   style: const TextStyle(color: muted, fontSize: 12),
                 ),
               ],
@@ -509,7 +508,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
             padding: const EdgeInsets.symmetric(horizontal: 16),
             sliver: SliverGrid(
               delegate: SliverChildBuilderDelegate(
-                (_, __) => const _Skeleton(),
+                (_, _) => const _Skeleton(),
                 childCount: 4,
               ),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -539,7 +538,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
                     final product = filtered[i];
                     return ProductCard(
                       product: product,
-                      heroTag: 'catalog-' + product.id,
+                      heroTag: 'catalog-${product.id}',
                       wishlisted: store.saved(product),
                       onWishlist: () => store.toggleSaved(product),
                       onAdd: (ctx) => addAnimated(product, ctx),
@@ -656,12 +655,13 @@ class _StorefrontScreenState extends State<StorefrontScreen>
 
   Widget wishlist() {
     final products = demoProducts.where(store.saved).toList();
-    if (products.isEmpty)
+    if (products.isEmpty) {
       return const _Empty(
         icon: Icons.favorite_border_rounded,
         title: 'Wishlist masih kosong',
         subtitle: 'Simpan produk favorit dengan menekan ikon hati.',
       );
+    }
     return GridView.builder(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
       itemCount: products.length,
@@ -675,7 +675,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
         final product = products[i];
         return ProductCard(
           product: product,
-          heroTag: 'wishlist-' + product.id,
+          heroTag: 'wishlist-${product.id}',
           wishlisted: true,
           onWishlist: () => store.toggleSaved(product),
           onAdd: (ctx) => addAnimated(product, ctx),
@@ -687,12 +687,13 @@ class _StorefrontScreenState extends State<StorefrontScreen>
 
   Widget cart() {
     final items = store.items;
-    if (items.isEmpty)
+    if (items.isEmpty) {
       return const _Empty(
         icon: Icons.shopping_bag_outlined,
         title: 'Keranjangmu masih kosong',
         subtitle: 'Yuk, temukan produk yang kamu suka dan mulai belanja.',
       );
+    }
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
@@ -704,7 +705,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
             ),
             const Spacer(),
             Text(
-              store.count.toString() + ' barang',
+              '${store.count} barang',
               style: const TextStyle(color: muted, fontSize: 12),
             ),
           ],
@@ -741,10 +742,9 @@ class _StorefrontScreenState extends State<StorefrontScreen>
               if (store.voucher != null) ...[
                 const SizedBox(height: 7),
                 _Price(
-                  label: 'Diskon ' + store.voucher!.code,
+                  label: 'Diskon ${store.voucher!.code}',
                   value:
-                      '-' +
-                      formatRupiah(store.discount + store.shippingDiscount),
+                      '-${formatRupiah(store.discount + store.shippingDiscount)}',
                   color: Colors.green,
                 ),
               ],
@@ -771,7 +771,7 @@ class _StorefrontScreenState extends State<StorefrontScreen>
             ),
           ),
           child: Text(
-            'Lanjut ke Checkout · ' + formatRupiah(store.total),
+            'Lanjut ke Checkout · ${formatRupiah(store.total)}',
             style: const TextStyle(fontWeight: FontWeight.w900),
           ),
         ),
@@ -830,7 +830,7 @@ class ProductCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(7),
                       ),
                       child: Text(
-                        '-' + product.discountPercent.toString() + '%',
+                        '-${product.discountPercent}%',
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w900,
@@ -978,7 +978,7 @@ class ProductDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: store,
-    builder: (_, __) => Scaffold(
+    builder: (_, _) => Scaffold(
       backgroundColor: canvas,
       appBar: AppBar(
         title: const Text('Detail Produk'),
@@ -1002,7 +1002,7 @@ class ProductDetailPage extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(24),
             child: Hero(
-              tag: 'product-' + product.id,
+              tag: 'product-${product.id}',
               child: AspectRatio(
                 aspectRatio: 1.12,
                 child: _Image(url: product.imageUrl),
@@ -1016,7 +1016,7 @@ class ProductDetailPage extends StatelessWidget {
               const Spacer(),
               const Icon(Icons.star_rounded, color: accent),
               Text(
-                ' ' + product.rating.toStringAsFixed(1) + ' / 5.0',
+                ' ${product.rating.toStringAsFixed(1)} / 5.0',
                 style: const TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 12,
@@ -1057,7 +1057,7 @@ class ProductDetailPage extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 3),
                   child: Text(
-                    'Hemat ' + product.discountPercent.toString() + '%',
+                    'Hemat ${product.discountPercent}%',
                     style: const TextStyle(
                       color: Colors.green,
                       fontSize: 11,
@@ -1080,7 +1080,7 @@ class ProductDetailPage extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  product.stock.toString() + ' pcs',
+                  '${product.stock} pcs',
                   style: const TextStyle(
                     color: muted,
                     fontWeight: FontWeight.w700,
@@ -1113,7 +1113,7 @@ class ProductDetailPage extends StatelessWidget {
                 border: Border.all(color: line),
               ),
               child: Text(
-                store.quantity(product).toString() + ' di keranjang',
+                '${store.quantity(product)} di keranjang',
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -1158,7 +1158,7 @@ class _CartItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Dismissible(
-    key: ValueKey('dismiss-' + item.product.id),
+    key: ValueKey('dismiss-${item.product.id}'),
     direction: DismissDirection.endToStart,
     onDismissed: (_) => remove(),
     background: Container(
@@ -1220,7 +1220,7 @@ class _CartItem extends StatelessWidget {
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 180),
                   child: Text(
-                    'Subtotal ' + formatRupiah(item.subtotal),
+                    'Subtotal ${formatRupiah(item.subtotal)}',
                     key: ValueKey(item.subtotal),
                     style: const TextStyle(
                       color: muted,
@@ -1305,15 +1305,13 @@ class _CheckoutPageState extends State<CheckoutPage> {
       message('Kode voucher tidak ditemukan.');
     } else if (!found.isEligible(store.subtotal)) {
       message(
-        'Minimum belanja ' +
-            formatRupiah(found.minimumPurchase) +
-            ' untuk voucher ini.',
+        'Minimum belanja ${formatRupiah(found.minimumPurchase)} untuk voucher ini.',
       );
     } else {
       store.apply(found);
       code.clear();
       setState(() => voucherOpen = false);
-      message('Voucher ' + found.code + ' berhasil diterapkan.');
+      message('Voucher ${found.code} berhasil diterapkan.');
     }
   }
 
@@ -1387,8 +1385,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
     Navigator.pushReplacement(
       context,
       PageRouteBuilder(
-        pageBuilder: (_, a, __) => OrderSuccessPage(order: order),
-        transitionsBuilder: (_, a, __, child) => FadeTransition(
+        pageBuilder: (_, a, _) => OrderSuccessPage(order: order),
+        transitionsBuilder: (_, a, _, child) => FadeTransition(
           opacity: a,
           child: SlideTransition(
             position: Tween<Offset>(
@@ -1406,7 +1404,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: store,
-    builder: (_, __) => Scaffold(
+    builder: (_, _) => Scaffold(
       backgroundColor: canvas,
       appBar: AppBar(
         title: const Text('Checkout'),
@@ -1454,9 +1452,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                item.quantity.toString() +
-                                    ' × ' +
-                                    formatRupiah(item.product.finalPrice),
+                                '${item.quantity} × ${formatRupiah(item.product.finalPrice)}',
                                 style: const TextStyle(
                                   color: muted,
                                   fontSize: 11,
@@ -1688,7 +1684,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 const SizedBox(height: 8),
                 _Price(
                   label: 'Diskon produk',
-                  value: '-' + formatRupiah(store.discount),
+                  value: '-${formatRupiah(store.discount)}',
                   color: Colors.green,
                 ),
                 const SizedBox(height: 8),
@@ -1699,7 +1695,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 const SizedBox(height: 8),
                 _Price(
                   label: 'Diskon ongkir',
-                  value: '-' + formatRupiah(store.shippingDiscount),
+                  value: '-${formatRupiah(store.shippingDiscount)}',
                   color: Colors.green,
                 ),
                 const Divider(height: 24),
@@ -1830,7 +1826,7 @@ class OrderSuccessPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '#' + order.id,
+                    '#${order.id}',
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w900,
@@ -1853,10 +1849,7 @@ class OrderSuccessPage extends StatelessWidget {
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              item.product.name +
-                                  '\\n' +
-                                  item.quantity.toString() +
-                                  ' barang',
+                              '${item.product.name}\\n${item.quantity} barang',
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
@@ -1939,7 +1932,7 @@ class _Image extends StatelessWidget {
     fit: BoxFit.cover,
     loadingBuilder: (_, child, progress) =>
         progress == null ? child : const _LoadingImage(),
-    errorBuilder: (_, __, ___) => Container(
+    errorBuilder: (_, _, _) => Container(
       color: const Color(0xFFF1EFED),
       alignment: Alignment.center,
       child: const Icon(
@@ -2136,7 +2129,7 @@ class _SkeletonState extends State<_Skeleton>
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: controller,
-    builder: (_, __) {
+    builder: (_, _) {
       final a =
           .14 +
           (controller.value < .5 ? controller.value : 1 - controller.value) *
