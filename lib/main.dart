@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'ecommerce/storefront_screen.dart';
 
 // ===== TEMA E-COMMERCE =====
 const appPrimary = Color(0xFFEE5A24);
@@ -57,7 +59,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Aplikasi Transfer Data',
+      title: 'RuangMart',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -173,9 +175,17 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => FirstPage(username: username)),
+    final navigator = Navigator.of(context);
+    navigator.pushReplacement(
+      MaterialPageRoute(
+        builder: (_) => StorefrontScreen(
+          username: username,
+          onLogout: () => navigator.pushAndRemoveUntil(
+            MaterialPageRoute(builder: (_) => const LoginScreen()),
+            (route) => false,
+          ),
+        ),
+      ),
     );
   }
 
@@ -246,7 +256,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 Text(
                   'Silakan login untuk melanjutkan '
-                  'ke aplikasi transfer data.',
+                  'ke RuangMart untuk mulai berbelanja.',
                   style: Theme.of(context).textTheme.bodyLarge
                       ?.copyWith(color: appMuted),
                 ),
@@ -783,6 +793,24 @@ class FirstPage extends StatelessWidget {
               ),
 
               const SizedBox(height: 32),
+
+              // TOKO E-COMMERCE UTAMA
+              _FeatureCard(
+                icon: Icons.storefront_rounded,
+                title: 'Mulai Belanja',
+                subtitle: 'Jelajahi produk, wishlist, keranjang, voucher, dan checkout.',
+                buttonText: 'Buka RuangMart',
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const StorefrontScreen(),
+                    ),
+                  );
+                },
+              ),
+
+              const SizedBox(height: 16),
 
               // MENU 1: KERANJANG BELANJA
               _FeatureCard(
