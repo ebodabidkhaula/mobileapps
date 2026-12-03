@@ -151,6 +151,10 @@ class _StorefrontScreenState extends State<StorefrontScreen> with TickerProvider
   }
 
   Future<void> addAnimated(Product product, BuildContext source) async {
+    if (store.quantity(product) >= product.stock) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Stok produk sudah mencapai batas.')));
+      return;
+    }
     final a = source.findRenderObject() as RenderBox?;
     final b = cartKey.currentContext?.findRenderObject() as RenderBox?;
     if (a == null || b == null) {
